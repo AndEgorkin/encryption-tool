@@ -1,4 +1,5 @@
 from random import randint
+import time
 try:
     from Freq_data import *
 except:
@@ -145,8 +146,14 @@ def rail_dec(msg,key):
     return dec
     
 def rail_hac(msg):
+    begintime=time.time()
+    iterations=len(msg)-2
+
+    print('Hacking started')
     mini=201
+    iteration=0
     for j in range(2,len(msg)):
+        iteration+=1
         s=msg
         s=rail_dec(s,j)
         dif=0
@@ -189,8 +196,11 @@ def rail_hac(msg):
             tot=j
         elif dif<mini2:
             mini2=dif
+        print(f'progress:{iteration}/{iterations} keys tryed')
     print('accuracy:',round(100-(mini/2)),'shift:',tot)
     print('Second best fit accuracy:',round(100-(mini2/2)))
+    finishtime=time.time()
+    print('Time taken to hack:',finishtime-begintime,'seconds')
     if mini>=150:
         print("WARNING very low accuracy the result might be wrong")
     return rail_dec(msg,tot)
